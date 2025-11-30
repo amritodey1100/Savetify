@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Savetify</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="assets/logo.png" alt="Savetify Logo" class="logo-img" />
+      <h1>Savetify</h1>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('add')">
+        <div class="icon icon-home"></div>
+        <span class="nav-text">Add</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('mood')">
+        <div class="icon icon-mood"></div>
+        <span class="nav-text">Mood</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('timeline')">
+        <div class="icon icon-timeline"></div>
+        <span class="nav-text">Timeline</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- ADD VIEW -->
+      <div id="add-view" class="view active">
+        <div class="input-group">
+          <label>Spotify Link</label>
+          <input
+            type="text"
+            id="song-url"
+            placeholder="Paste Spotify URL here..."
+          />
+        </div>
+        <div class="input-group">
+          <label>Mood</label>
+          <select id="song-mood">
+            <option value="Happy">Happy</option>
+            <option value="Sad">Sad</option>
+            <option value="Chill">Chill</option>
+            <option value="Heartbreak">Heartbreak</option>
+            <option value="Rainy">Rainy</option>
+            <option value="Energetic">Energetic</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="saveSong()">Save Song</button>
+      </div>
+
+      <!-- MOOD VIEW -->
+      <div id="mood-view" class="view">
+        <div class="mood-grid" id="mood-grid">
+          <!-- Moods rendered by JS -->
+        </div>
+      </div>
+
+      <!-- MOOD DETAIL VIEW -->
+      <div id="mood-detail-view" class="view">
+        <button class="back-btn" onclick="showMoods()">
+          <span>←</span> Back to Moods
+        </button>
+        <h2
+          id="selected-mood-title"
+          class="text-center"
+          style="margin-bottom: 2rem; font-size: 2rem"
+        ></h2>
+        <div id="mood-songs-list"></div>
+      </div>
+
+      <!-- TIMELINE VIEW -->
+      <div id="timeline-view" class="view">
+        <div id="timeline-list"></div>
+      </div>
+    </main>
+
+    <!-- Logic -->
+    <script src="assets/script.js"></script>
+  </body>
+</html>
